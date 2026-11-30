@@ -305,6 +305,7 @@ public class GameManager : MonoBehaviour
         c.backKey = back;
         c.jumpKey = jump;
         c.moveSpeed = moveSpeed;
+        c.pushSpeedMultiplier = blob.transform.localScale.x < 1f ? 0.75f : 1f;
         c.jumpForce = jumpForce;
     }
 

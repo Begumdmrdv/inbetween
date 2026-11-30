@@ -15,7 +15,8 @@ public class PressureButton : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<BlobController>() != null)
+        if (other.GetComponentInParent<BlobController>() != null ||
+            other.CompareTag("Box"))
         {
             pressingColliders.Add(other);
             UpdateGate();

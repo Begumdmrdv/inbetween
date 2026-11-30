@@ -5,6 +5,9 @@ public class BlobController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
+    
+    [Header("Push Settings")]
+    public float pushSpeedMultiplier = 1f;
 
     [Header("Controls")]
     public KeyCode leftKey = KeyCode.A;
@@ -63,7 +66,14 @@ public class BlobController : MonoBehaviour
         }
 
         Vector3 input = new Vector3(moveInputX, 0f, moveInputZ).normalized;
-        Vector3 targetVel = input * moveSpeed;
+        float currentSpeed = moveSpeed;
+
+        if (IsPushingBox(input))
+        {
+            currentSpeed *= pushSpeedMultiplier;
+        }
+
+        Vector3 targetVel = input * currentSpeed;
         Vector3 velChange = targetVel - rb.linearVelocity;
         velChange.y = 0f;
         rb.AddForce(velChange, ForceMode.VelocityChange);
@@ -75,6 +85,32 @@ public class BlobController : MonoBehaviour
         }
     }
 
+    private bool IsPushingBox(Vector3 direction)
+    {
+        if (direction.sqrMagnitude < 0.01f)
+            return false;
+
+        SphereCollider sphere = GetComponent<SphereCollider>();
+
+        if (sphere == null)
+            return false;
+
+        float checkDistance = sphere.radius * transform.lossyScale.x + 0.15f;
+
+        if (Physics.Raycast(
+                sphere.bounds.center,
+                direction,
+                out RaycastHit hit,
+                checkDistance,
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore))
+        {
+            return hit.collider.CompareTag("Box");
+        }
+
+        return false;
+    }
+    
     // Yatay hızımız varsa yürüme animasyonunu aç, yoksa kapat
     void UpdateAnimation()
     {

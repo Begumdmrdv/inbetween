@@ -63,6 +63,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // Oyun durmuşsa (Win/Game Over) hiçbir şey yapma
         if (Input.GetKeyDown(splitKey) && !isSplit)
         {
             SplitBlob();
@@ -329,10 +330,18 @@ public class GameManager : MonoBehaviour
         return isSplit;
     }
 
-    public void WinLevel()
+        public void WinLevel()
     {
-        Debug.Log("LEVEL COMPLETE! Reloading in 2 seconds...");
-        Invoke("ReloadScene", 2f);
+        Debug.Log("LEVEL COMPLETE!");
+
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowWin();       // Win ekranını aç
+        }
+        else
+        {
+            Invoke("ReloadScene", 2f);          // UIManager yoksa eski davranış
+        }
     }
 
     void ReloadScene()

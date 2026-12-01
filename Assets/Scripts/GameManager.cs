@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Split Settings")]
     public float splitTimer = 30f;
+    [Tooltip("İşaretliyse süre dolunca Game Over olur. İşaretsizse robotlar başlangıç noktasına dönüp birleşir.")]
+    public bool timerCausesGameOver = false;
     public float mergeDistance = 3.0f;
     public KeyCode splitKey = KeyCode.E;
 
@@ -120,6 +122,11 @@ public class GameManager : MonoBehaviour
             
             if (currentSplitTimer <= 0f)
             {
+                if (timerCausesGameOver)
+                {
+                    GameOver("You ran out of time");
+                    return;
+                }
                 blobA.transform.position = splitStartPosition;
                 blobB.transform.position = splitStartPosition;
 
@@ -330,7 +337,7 @@ public class GameManager : MonoBehaviour
         return isSplit;
     }
 
-        public void WinLevel()
+    public void WinLevel()
     {
         Debug.Log("LEVEL COMPLETE!");
 
@@ -341,6 +348,20 @@ public class GameManager : MonoBehaviour
         else
         {
             Invoke("ReloadScene", 2f);          // UIManager yoksa eski davranış
+        }
+    }
+
+    public void GameOver(string reason)
+    {
+        Debug.Log("GAME OVER: " + reason);
+
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowGameOver(reason);
+        }
+        else
+        {
+            Invoke("ReloadScene", 2f);
         }
     }
 

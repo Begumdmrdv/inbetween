@@ -7,8 +7,9 @@ using UnityEngine;
 [CustomEditor(typeof(RobotFreeAnim))]
 public class RobotFreeAnimEditor : Editor
 {
-
+	// ** Clean Old Prefs ** To remove with Next update
 	static string notificationSeenPref = "Notification.Seen";
+	// -----------------------------------------------------
 
 	static bool isInit = false;
 	static GUIStyle style = new GUIStyle();
@@ -16,14 +17,15 @@ public class RobotFreeAnimEditor : Editor
 
 	Rect rect = new Rect(0, 50, 200, 200);
 	Texture2D testImage;
-
+	
 	private void Awake()
 	{
 		if (!isInit)
 		{
-
+			// ** Clean Old Prefs **
 			if (EditorPrefs.HasKey(notificationSeenPref))
 				EditorPrefs.DeleteKey(notificationSeenPref);
+			// -------------------------------------------
 
 			style.border = new RectOffset(10, 10, 10, 10);
 			defaultBgColor = GUI.backgroundColor;
@@ -41,7 +43,8 @@ public class RobotFreeAnimEditor : Editor
 		DrawText("Get More! Do More! With expansion Packs.\n", 15, Color.white);
 		GUILayout.Space(40);
 
-		DrawButton("Animation Expansion 1", onButtonClick: () =>
+
+		DrawButton("Animation Expansion 1", onButtonClick: () => 
 		{
 			Application.OpenURL("https://assetstore.unity.com/packages/3d/characters/robots/robot-sphere-basic-pack-147055");
 		}, Color.red);
@@ -53,6 +56,7 @@ public class RobotFreeAnimEditor : Editor
 		}, Color.green);
 		GUILayout.Space(20);
 
+		//base.OnInspectorGUI();
 	}
 
 	void DrawText(string text, int font, Color color)

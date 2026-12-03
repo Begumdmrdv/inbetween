@@ -8,7 +8,7 @@ AssetOrigin:
   assetPath: Assets/RobotSphere/Assets/Models/robotSphere.fbx
   uploadId: 350919
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24600
   internalIDToNameTable:
   - first:
       1: 100000
@@ -754,37 +754,18 @@ ModelImporter:
   - first:
       95: 9500000
     second: //RootNode
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: body_matAi
-    second: {fileID: 2100000, guid: 104e4796315104c16863ed85dd0ba683, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: eye_matAi
-    second: {fileID: 2100000, guid: a6e1990f84e9c495fac468540b79283f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: visor_matAi
-    second: {fileID: 2100000, guid: 08a71254ab96f4b2ea8ca9fc59606c9b, type: 2}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: body_diff
-    second: {fileID: 2800000, guid: 19a20807d79794d38b52b1421126d707, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
     resampleCurves: 1
-    optimizeGameObjects: 1
+    optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
@@ -793,7 +774,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 3
+    animationCompression: 1
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -809,6 +790,8 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
     importPhysicalCameras: 0
     importVisibility: 0
     importBlendShapes: 1
@@ -830,6 +813,8 @@ ModelImporter:
     generateMeshLods: 0
     meshLodGenerationFlags: 0
     maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
     meshOptimizationFlags: -1
     indexFormat: 1
     secondaryUVAngleDistortion: 8
@@ -849,292 +834,13 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
   referencedClips: []
   importAnimation: 1
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton:
-    - name: robotSphere(Clone)
-      parentName: 
-      position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: main_jt
-      parentName: robotSphere(Clone)
-      position: {x: 1.2325957e-33, y: 0.64868385, z: -0.1942038}
-      rotation: {x: -0.3407749, y: -0.6195744, z: 0.3407749, w: 0.6195744}
-      scale: {x: 1, y: 1, z: 1}
-    - name: rear_elbow_jt
-      parentName: main_jt
-      position: {x: -0.6629246, y: 0.039569616, z: 8.2039095e-18}
-      rotation: {x: -6.210722e-18, y: 1.2230711e-16, z: 0.88828796, w: -0.45928702}
-      scale: {x: 1, y: 1, z: 1}
-    - name: rear_arm_jt
-      parentName: rear_elbow_jt
-      position: {x: -0.8450575, y: -4.9960038e-17, z: 6.922458e-17}
-      rotation: {x: 0.05195883, y: 0.99864924, z: -5.7968056e-17, w: -6.4331385e-17}
-      scale: {x: 1, y: 1, z: 1}
-    - name: rear_arm_end
-      parentName: rear_arm_jt
-      position: {x: -1.1029394, y: 6.2380657e-16, z: -2.0747424e-17}
-      rotation: {x: -0.4238288, y: -0.5660116, z: -0.4238288, w: 0.5660116}
-      scale: {x: 1, y: 1, z: 1}
-    - name: arm2 1
-      parentName: rear_arm_jt
-      position: {x: -0.0024971964, y: -0.004319525, z: -2.2361974e-16}
-      rotation: {x: -0.4238288, y: -0.5660116, z: -0.4238288, w: 0.5660116}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt7 1
-      parentName: arm2 1
-      position: {x: -0.1047603, y: 0.06681326, z: -0.054032326}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt5 1
-      parentName: arm2 1
-      position: {x: -0.11565657, y: -0.023005616, z: -0.06354782}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt8 1
-      parentName: arm2 1
-      position: {x: 0.10475063, y: 0.06681326, z: -0.054032326}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt6 1
-      parentName: arm2 1
-      position: {x: 0.11562261, y: -0.023005616, z: -0.06354782}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: rear_plate
-      parentName: arm2 1
-      position: {x: 3.749811e-24, y: -0.851834, z: 0.07765071}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: rear_arm
-      parentName: rear_elbow_jt
-      position: {x: 0.005898094, y: 0.009812641, z: -7.39424e-17}
-      rotation: {x: -0.39384702, y: 0.5872687, z: 0.39384702, w: 0.5872687}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt3 1
-      parentName: rear_arm
-      position: {x: -0.1047603, y: -0.06383, z: 0.057525955}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt1 1
-      parentName: rear_arm
-      position: {x: -0.11565657, y: 0.026369056, z: 0.06222745}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt4 1
-      parentName: rear_arm
-      position: {x: 0.10475063, y: -0.06383, z: 0.057525955}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt2 1
-      parentName: rear_arm
-      position: {x: 0.11562261, y: 0.026369056, z: 0.06222745}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint1 1
-      parentName: rear_arm
-      position: {x: -0, y: -0.08936531, z: -0.006655627}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint2 1
-      parentName: rear_arm
-      position: {x: -0, y: 0.8052065, z: -0.20718493}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: right_elbow_jt
-      parentName: main_jt
-      position: {x: -0.35094208, y: -0.45246997, z: -0.3363709}
-      rotation: {x: -0.5734251, y: 0.6558872, z: 0.48314792, w: 0.08697066}
-      scale: {x: 1, y: 1, z: 1}
-    - name: right_arm_jt
-      parentName: right_elbow_jt
-      position: {x: -0.8450575, y: -4.440892e-17, z: 4.7331656e-31}
-      rotation: {x: 0.05196731, y: 0.99864876, z: 1.1870928e-13, w: -2.2823987e-12}
-      scale: {x: 1, y: 1, z: 1}
-    - name: right_arm_end
-      parentName: right_arm_jt
-      position: {x: -1.1029394, y: 8.881784e-17, z: -2.220446e-17}
-      rotation: {x: -0.4238288, y: -0.5660116, z: -0.4238288, w: 0.5660116}
-      scale: {x: 1, y: 1, z: 1}
-    - name: arm2 2
-      parentName: right_arm_jt
-      position: {x: -0.0024971974, y: -0.0043195304, z: -4.8849814e-16}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt7 2
-      parentName: arm2 2
-      position: {x: 0.079320714, y: -0.033041332, z: -0.1047603}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt5 2
-      parentName: arm2 2
-      position: {x: -0.0041882335, y: -0.067454, z: -0.11565657}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt8 2
-      parentName: arm2 2
-      position: {x: 0.079320714, y: -0.033041332, z: 0.10475063}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt6 2
-      parentName: arm2 2
-      position: {x: -0.0041882335, y: -0.067454, z: 0.11562261}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: right_plate
-      parentName: arm2 2
-      position: {x: -0.8392495, y: -0.16526017, z: 0.0000000037902343}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: right_arm
-      parentName: right_elbow_jt
-      position: {x: 0.0058980933, y: 0.009812649, z: -1.9984015e-16}
-      rotation: {x: -0.031347483, y: -0.06269726, z: 0.5196574, w: 0.8514944}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt3 2
-      parentName: right_arm
-      position: {x: 0.08088729, y: 0.028995715, z: 0.1047603}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt1 2
-      parentName: right_arm
-      position: {x: -0.0007783301, y: 0.06757941, z: 0.11565657}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt4 2
-      parentName: right_arm
-      position: {x: 0.08088729, y: 0.028995715, z: -0.10475063}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt2 2
-      parentName: right_arm
-      position: {x: -0.0007783301, y: 0.06757941, z: -0.11562261}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint1 2
-      parentName: right_arm
-      position: {x: 0.080152586, y: -0.040075168, z: 0}
-      rotation: {x: 0.055572554, y: 0.044979323, z: 0.08938512, w: 0.9934279}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint2 2
-      parentName: right_arm
-      position: {x: -0.8235925, y: 0.11392402, z: 2.4424907e-16}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: left_elbow_jt
-      parentName: main_jt
-      position: {x: -0.35094208, y: -0.45246997, z: 0.3363709}
-      rotation: {x: -0.57342356, y: 0.65588814, z: -0.48314863, w: -0.086969145}
-      scale: {x: 1, y: 1, z: 1}
-    - name: left_arm_jt
-      parentName: left_elbow_jt
-      position: {x: -0.8450575, y: 1.5820679e-16, z: 3.181582e-17}
-      rotation: {x: 0.05195883, y: 0.99864924, z: -5.7968036e-17, w: -6.433183e-17}
-      scale: {x: 1, y: 1, z: 1}
-    - name: left_arm_end
-      parentName: left_arm_jt
-      position: {x: -1.1029394, y: 1.0831614e-15, z: -2.0710533e-17}
-      rotation: {x: -0.4238288, y: -0.5660116, z: -0.4238288, w: 0.5660116}
-      scale: {x: 1, y: 1, z: 1}
-    - name: arm2
-      parentName: left_arm_jt
-      position: {x: -0.0024971964, y: -0.004319525, z: -1.4462647e-15}
-      rotation: {x: 0.5789609, y: 0.77318627, z: -0.15513211, w: 0.20717463}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt7
-      parentName: arm2
-      position: {x: 0.0055867783, y: 0.06681326, z: 0.11774124}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt5
-      parentName: arm2
-      position: {x: 0.0027942653, y: -0.023005616, z: 0.13193545}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt8
-      parentName: arm2
-      position: {x: -0.09916868, y: 0.06681326, z: -0.06370055}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt6
-      parentName: arm2
-      position: {x: -0.112845324, y: -0.023005616, z: -0.06835821}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: left_plate
-      parentName: arm2
-      position: {x: 0.06724749, y: -0.851834, z: -0.038825355}
-      rotation: {x: 0, y: 5.551115e-16, z: -0, w: 1}
-      scale: {x: 1.0100502, y: 1.0100502, z: 1.0100502}
-    - name: left_arm
-      parentName: left_elbow_jt
-      position: {x: 0.005898094, y: 0.009812641, z: 7.993606e-16}
-      rotation: {x: 0.29333213, y: -0.07468912, z: 0.85921204, w: 0.41247126}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt3
-      parentName: left_arm
-      position: {x: 0.10219908, y: -0.06383, z: 0.061962105}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt1
-      parentName: left_arm
-      position: {x: 0.11171883, y: 0.026369056, z: 0.0690478}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt4
-      parentName: left_arm
-      position: {x: -0.0025563822, y: -0.06383, z: -0.119479686}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: bolt2
-      parentName: left_arm
-      position: {x: -0.00392075, y: 0.026369056, z: -0.13124584}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint1
-      parentName: left_arm
-      position: {x: -0.0057639414, y: -0.08936531, z: 0.0033278135}
-      rotation: {x: -0.009628645, y: 0.034341794, z: 0.108735345, w: 0.9934308}
-      scale: {x: 1, y: 1, z: 1}
-    - name: ballJoint2
-      parentName: left_arm
-      position: {x: -0.17942742, y: 0.8052065, z: 0.10359246}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: body
-      parentName: main_jt
-      position: {x: -0, y: 0, z: -6.6613384e-17}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: eyeLid
-      parentName: body
-      position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: eyeDome
-      parentName: main_jt
-      position: {x: 0.4206355, y: -0.43405786, z: 1.0780961e-15}
-      rotation: {x: 0.3407749, y: 0.6195744, z: -0.3407749, w: 0.6195744}
-      scale: {x: 1.1979947, y: 1.1979947, z: 1.1979947}
-    - name: eyeDome1
-      parentName: eyeDome
-      position: {x: -2.3038722e-16, y: 0.000091362, z: -0.000027108194}
-      rotation: {x: -0.3407749, y: -0.6195744, z: 0.3407749, w: 0.6195744}
-      scale: {x: 0.83472824, y: 0.83472824, z: 0.83472824}
-    - name: l_eye
-      parentName: eyeDome
-      position: {x: -0.07034083, y: 0.010351347, z: 0.043401465}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
-    - name: r_eye
-      parentName: eyeDome
-      position: {x: 0.07028412, y: 0.010351307, z: 0.043401465}
-      rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 1, y: 1, z: 1}
+    skeleton: []
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -1142,7 +848,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 20
+    globalScale: 0.19999999
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0

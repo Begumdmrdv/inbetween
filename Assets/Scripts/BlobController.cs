@@ -38,6 +38,12 @@ public class BlobController : MonoBehaviour
         {
             animator = GetComponentInChildren<Animator>();
         }
+
+        // Robot her zaman açık (bacaklı) halde başlasın
+        if (animator != null)
+        {
+            animator.SetBool("Open_Anim", false);
+        }
     }
 
     void Update()

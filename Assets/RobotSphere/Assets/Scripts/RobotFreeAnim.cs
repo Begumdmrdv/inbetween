@@ -8,12 +8,14 @@ public class RobotFreeAnim : MonoBehaviour {
 	float rotSpeed = 40f;
 	Animator anim;
 
+	// Use this for initialization
 	void Awake()
 	{
 		anim = gameObject.GetComponent<Animator>();
 		gameObject.transform.eulerAngles = rot;
 	}
 
+	// Update is called once per frame
 	void Update()
 	{
 		CheckKey();
@@ -22,7 +24,7 @@ public class RobotFreeAnim : MonoBehaviour {
 
 	void CheckKey()
 	{
-
+		// Walk
 		if (Input.GetKey(KeyCode.W))
 		{
 			anim.SetBool("Walk_Anim", true);
@@ -32,16 +34,19 @@ public class RobotFreeAnim : MonoBehaviour {
 			anim.SetBool("Walk_Anim", false);
 		}
 
+		// Rotate Left
 		if (Input.GetKey(KeyCode.A))
 		{
 			rot[1] -= rotSpeed * Time.fixedDeltaTime;
 		}
 
+		// Rotate Right
 		if (Input.GetKey(KeyCode.D))
 		{
 			rot[1] += rotSpeed * Time.fixedDeltaTime;
 		}
 
+		// Roll
 		if (Input.GetKeyDown(KeyCode.Space))
 		{
 			if (anim.GetBool("Roll_Anim"))
@@ -54,6 +59,7 @@ public class RobotFreeAnim : MonoBehaviour {
 			}
 		}
 
+		// Close
 		if (Input.GetKeyDown(KeyCode.LeftControl))
 		{
 			if (!anim.GetBool("Open_Anim"))

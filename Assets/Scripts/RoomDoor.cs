@@ -20,6 +20,8 @@ public class RoomDoor : MonoBehaviour
     public GameObject lockObject;
     [Tooltip("İşaretliyse sadece birleşik robot geçebilir.")]
     public bool requireMerged = true;
+    [Tooltip("İşaretliyse: kilit (buton) bir kere açılınca kapı kalıcı olarak kilitsiz kalır.")]
+    public bool stayUnlocked = false;
 
     [Header("Işık Renkleri")]
     public Color lockedColor = new Color(1f, 0.15f, 0.25f);    // Kırmızı: kilitli
@@ -50,6 +52,14 @@ public class RoomDoor : MonoBehaviour
 
     void Update()
     {
+
+        // Buton bir kere basıldıysa ve "açık kalsın" seçiliyse kilidi kalıcı olarak kaldır
+        if (stayUnlocked && lockObject != null && !lockObject.activeInHierarchy)
+        {
+            lockObject = null;
+            locked = false;
+        }
+
         bool isLocked = IsLocked();
         bool needsMerge = requireMerged && gm != null && gm.IsSplit();
         bool blobNearby = IsBlobNearby();
@@ -72,6 +82,8 @@ public class RoomDoor : MonoBehaviour
             lightMat.SetColor("_EmissionColor", c * 3f);
         }
     }
+
+
 
     bool IsLocked()
     {

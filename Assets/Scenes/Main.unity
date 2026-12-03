@@ -892,14 +892,7 @@ Transform:
   m_LocalPosition: {x: 3.37, y: 2.359, z: 3.37}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-<<<<<<< HEAD
-  - {fileID: 1820362989}
-  - {fileID: 2081873521}
-=======
-  - {fileID: 1340611367932874608}
-  - {fileID: 7909292322120652146}
->>>>>>> ee4893cb405c156eb4dcd68b8118cf6ff8690a8f
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330565994
@@ -5645,11 +5638,7 @@ PrefabInstance:
     - target: {fileID: 828655038396961108, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
       propertyPath: gate
       value: 
-<<<<<<< HEAD
       objectReference: {fileID: 210571570}
-=======
-      objectReference: {fileID: 0}
->>>>>>> ee4893cb405c156eb4dcd68b8118cf6ff8690a8f
     - target: {fileID: 7099412704938754869, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3

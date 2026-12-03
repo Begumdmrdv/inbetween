@@ -177,14 +177,14 @@ public class GameManager : MonoBehaviour
         blobA.name = "BlobA";
         blobA.transform.localScale = Vector3.one * 0.7f;
         SetupController(blobA, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, splitJumpForce);
-        SetBlobColor(blobA, Color.green);
+        // SetBlobColor(blobA, Color.green);
 
         // Blob B: mavi, ok tuşları + Sağ Shift
         blobB = Instantiate(blobPrefab, pos + Vector3.right * 2.5f, Quaternion.identity);
         blobB.name = "BlobB";
         blobB.transform.localScale = Vector3.one * 0.7f;
         SetupController(blobB, KeyCode.LeftArrow, KeyCode.RightArrow, KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.RightShift, splitJumpForce);
-        SetBlobColor(blobB, Color.cyan);
+        // SetBlobColor(blobB, Color.cyan);
 
         isSplit = true;
         if (splitTimerText != null)
@@ -293,7 +293,7 @@ public class GameManager : MonoBehaviour
                 continue;
 
             if (col.gameObject.name == "Ground" || col.gameObject.layer == LayerMask.NameToLayer("Ground"))
-            
+
                 continue;
 
             return false;

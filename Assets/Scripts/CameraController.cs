@@ -1,30 +1,38 @@
 using UnityEngine;
 
+// 3. şahıs kamera:
+// - Fare ile robotun etrafında döner, tekerlek ile yakınlaşır/uzaklaşır
+// - Arkasına duvar girerse duvarın önüne gelir (duvardan geçmez)
+// - Bölünmüşken Tab ile robotlar arasında geçiş yapar, biraz uzaklaşır
 [RequireComponent(typeof(Camera))]
 public class CameraController : MonoBehaviour
 {
-    public enum CameraMode
-    {
-        BehindBlob,
-        Overhead,
-        Isometric
-    }
+    [Header("Fare ile Bakış")]
+    public float mouseSensitivity = 3f;
+    public bool invertY = false;
+    public float minPitch = -5f;          // En aşağı bakış açısı
+    public float maxPitch = 70f;          // En yukarıdan bakış açısı
+    public float startPitch = 25f;        // Başlangıç açısı
 
-    [Header("Camera Style")]
-    public CameraMode cameraMode = CameraMode.BehindBlob;
+    [Header("Mesafe")]
+    public float distance = 10f;          // İstenen mesafe
+    public float minDistance = 3f;
+    public float maxDistance = 18f;
+    public float scrollSpeed = 2f;
+    public float pivotHeight = 1.2f;      // Kameranın baktığı nokta: robotun biraz üstü
 
-    [Header("Behind Blob Settings")]
-    public Vector3 behindOffset = new Vector3(0, 8, -10);
-    public float lookDownAngle = -6f;
+    [Header("Takip")]
+    public float followSmooth = 0.08f;    // Küçük = daha sıkı takip
 
-    [Header("Follow Settings")]
-    public float followSpeed = 4f;
-    public float rotationSpeed = 3f;
+    [Header("Duvar Çarpışması")]
+    public float collisionRadius = 0.3f;
+    public float collisionPadding = 0.2f; // Duvardan ne kadar önde dursun
+    public float returnSpeed = 6f;        // Duvardan uzaklaşınca geri açılma hızı
 
-    [Header("Controls")]
+    [Header("Kontroller")]
     public KeyCode switchTargetKey = KeyCode.Tab;
 
-    [Header("Zoom")]
+    [Header("Zoom (bölünmüşken)")]
     public float defaultFOV = 60f;
     public float zoomOutFOV = 75f;
     public float zoomSpeed = 3f;
@@ -35,54 +43,126 @@ public class CameraController : MonoBehaviour
     private GameManager gameManager;
     private Camera cam;
     private bool followingBlobA = true;
-    private Vector3 velocity = Vector3.zero;
+
+    private float yaw;
+    private float pitch;
+    private float currentDistance;
+    private Vector3 pivot;
+    private Vector3 pivotVelocity;
+    private bool pivotReady = false;
+    private bool cursorReleased = false;  // ESC ile fare serbest bırakıldı mı
 
     void Start()
     {
-        gameManager = FindFirstObjectByType<GameManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
         cam = GetComponent<Camera>();
         cam.fieldOfView = defaultFOV;
+
+        yaw = 0f;                 // Başta ileriye (+Z, kapılara doğru) bakar
+        pitch = startPitch;
+        currentDistance = distance;
 
         FindTarget();
     }
 
-    // LateUpdate: tüm hareketler bittikten SONRA çalışır (kamera için ideal)
     void LateUpdate()
     {
-        // Takip ettiğimiz blob silindiyse (split/merge oldu) yenisini bul
+        bool paused = Time.timeScale == 0f;   // Win / Game Over ekranı açık
+
+        // ESC: fareyi serbest bırak, sol tık: geri kilitle
+        if (Input.GetKeyDown(KeyCode.Escape)) cursorReleased = true;
+        if (cursorReleased && Input.GetMouseButtonDown(0)) cursorReleased = false;
+
+        SetCursorLocked(!paused && !cursorReleased);
+
+        // Takip ettiğimiz robot silindiyse (bölünme/birleşme) yenisini bul
         if (currentTarget == null)
         {
             FindTarget();
             if (currentTarget == null) return;
         }
 
-        if (Input.GetKeyDown(switchTargetKey))
+        if (!paused)
         {
-            SwitchTarget();
+            if (Input.GetKeyDown(switchTargetKey)) SwitchTarget();
+            if (!cursorReleased) HandleMouse();
         }
 
-        FollowTarget();
+        UpdateCameraPosition();
         AdjustZoom();
+    }
+
+    void HandleMouse()
+    {
+        yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
+
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        pitch += invertY ? mouseY : -mouseY;
+        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+
+        distance -= Input.mouseScrollDelta.y * scrollSpeed;
+        distance = Mathf.Clamp(distance, minDistance, maxDistance);
+    }
+
+    void UpdateCameraPosition()
+    {
+        // 1) Kameranın etrafında döndüğü nokta: robotun biraz üstü (yumuşak takip)
+        Vector3 targetPivot = currentTarget.position + Vector3.up * pivotHeight;
+        if (!pivotReady)
+        {
+            pivot = targetPivot;
+            pivotReady = true;
+        }
+        else
+        {
+            pivot = Vector3.SmoothDamp(pivot, targetPivot, ref pivotVelocity,
+                                       followSmooth, Mathf.Infinity, Time.unscaledDeltaTime);
+        }
+
+        // 2) Fareden gelen açıya göre kameranın olması gereken yön
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 backDir = rotation * Vector3.back;
+
+        // 3) Duvar kontrolü: robottan kameraya doğru bir küre gönder, ilk çarptığı yerde dur
+        float allowed = distance;
+        RaycastHit[] hits = Physics.SphereCastAll(pivot, collisionRadius, backDir, distance,
+                                                  Physics.DefaultRaycastLayers,
+                                                  QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit h in hits)
+        {
+            if (h.collider.GetComponentInParent<BlobController>() != null) continue; // robotları sayma
+            if (h.distance <= 0f) continue;                                         // başlangıçta içindeyse sayma
+            allowed = Mathf.Min(allowed, h.distance - collisionPadding);
+        }
+        allowed = Mathf.Max(allowed, 0.5f);
+
+        // Duvar yaklaşınca hemen öne gel, uzaklaşınca yavaşça geri açıl
+        if (allowed < currentDistance)
+            currentDistance = allowed;
+        else
+            currentDistance = Mathf.MoveTowards(currentDistance, allowed, returnSpeed * Time.unscaledDeltaTime);
+
+        transform.position = pivot + backDir * currentDistance;
+        transform.rotation = rotation;
     }
 
     void FindTarget()
     {
         if (gameManager != null && gameManager.IsSplit())
         {
-            GameObject blobAObj = GameObject.Find("BlobA");
-            GameObject blobBObj = GameObject.Find("BlobB");
-
-            if (blobAObj != null) blobA = blobAObj.transform;
-            if (blobBObj != null) blobB = blobBObj.transform;
+            GameObject a = GameObject.Find("BlobA");
+            GameObject b = GameObject.Find("BlobB");
+            if (a != null) blobA = a.transform;
+            if (b != null) blobB = b.transform;
 
             currentTarget = followingBlobA ? blobA : blobB;
         }
         else
         {
-            GameObject mergedBlobObj = GameObject.FindGameObjectWithTag("Player");
-            if (mergedBlobObj != null)
+            GameObject merged = GameObject.FindGameObjectWithTag("Player");
+            if (merged != null)
             {
-                currentTarget = mergedBlobObj.transform;
+                currentTarget = merged.transform;
                 followingBlobA = true;
             }
         }
@@ -93,61 +173,25 @@ public class CameraController : MonoBehaviour
         if (gameManager != null && gameManager.IsSplit())
         {
             followingBlobA = !followingBlobA;
-
-            if (followingBlobA && blobA != null)
-            {
-                currentTarget = blobA;
-                Debug.Log("Camera switched to GREEN blob (BlobA)");
-            }
-            else if (!followingBlobA && blobB != null)
-            {
-                currentTarget = blobB;
-                Debug.Log("Camera switched to CYAN blob (BlobB)");
-            }
+            if (followingBlobA && blobA != null) currentTarget = blobA;
+            else if (!followingBlobA && blobB != null) currentTarget = blobB;
         }
-        else
-        {
-            Debug.Log("Cannot switch camera - blobs are merged");
-        }
-    }
-
-    void FollowTarget()
-    {
-        Vector3 targetPosition;
-        Quaternion targetRotation;
-        Vector3 direction;
-
-        switch (cameraMode)
-        {
-            case CameraMode.Overhead:
-                targetPosition = currentTarget.position + new Vector3(0, 15, -10);
-                direction = currentTarget.position - targetPosition;
-                targetRotation = Quaternion.LookRotation(direction);
-                break;
-
-            case CameraMode.Isometric:
-                targetPosition = currentTarget.position + new Vector3(10, 14.14f, -10);
-                direction = currentTarget.position - targetPosition;
-                targetRotation = Quaternion.LookRotation(direction);
-                break;
-
-            default: // BehindBlob
-                targetPosition = currentTarget.position + behindOffset;
-                Vector3 lookAtPoint = currentTarget.position + new Vector3(0, 0.5f, 5f);
-                direction = lookAtPoint - targetPosition;
-                targetRotation = Quaternion.LookRotation(direction);
-                targetRotation *= Quaternion.Euler(lookDownAngle, 0, 0);
-                break;
-        }
-
-        // Yumuşak takip
-        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, 1f / followSpeed);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
     }
 
     void AdjustZoom()
     {
         float targetFOV = (gameManager != null && gameManager.IsSplit()) ? zoomOutFOV : defaultFOV;
-        cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFOV, Time.deltaTime * zoomSpeed);
+        cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFOV, Time.unscaledDeltaTime * zoomSpeed);
+    }
+
+    void SetCursorLocked(bool locked)
+    {
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
+    }
+
+    void OnDestroy()
+    {
+        SetCursorLocked(false);   // Menüye dönünce fare görünür olsun
     }
 }

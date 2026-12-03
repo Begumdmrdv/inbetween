@@ -65,7 +65,19 @@ public class BlobController : MonoBehaviour
             isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
         }
 
-        Vector3 input = new Vector3(moveInputX, 0f, moveInputZ).normalized;
+        // Hareket yönü kameraya göre: W = kameranın baktığı yön
+        Vector3 input = new Vector3(moveInputX, 0f, moveInputZ);
+        if (Camera.main != null)
+        {
+            Vector3 camForward = Camera.main.transform.forward;
+            Vector3 camRight = Camera.main.transform.right;
+            camForward.y = 0f;
+            camRight.y = 0f;
+            camForward.Normalize();
+            camRight.Normalize();
+            input = camRight * moveInputX + camForward * moveInputZ;
+        }
+        input = input.normalized;
         float currentSpeed = moveSpeed;
 
         if (IsPushingBox(input))

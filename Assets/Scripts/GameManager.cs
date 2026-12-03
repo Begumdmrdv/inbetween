@@ -292,7 +292,8 @@ public class GameManager : MonoBehaviour
             if (col.GetComponentInParent<BlobController>() != null)
                 continue;
 
-            if (col.gameObject.name == "Ground")
+            if (col.gameObject.name == "Ground" || col.gameObject.layer == LayerMask.NameToLayer("Ground"))
+            
                 continue;
 
             return false;

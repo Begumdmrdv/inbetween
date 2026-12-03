@@ -42,7 +42,7 @@ public class BlobController : MonoBehaviour
         // Robot her zaman açık (bacaklı) halde başlasın
         if (animator != null)
         {
-            animator.SetBool("Open_Anim", false);
+            animator.SetBool("Open_Anim", true);
         }
     }
 

@@ -5,6 +5,9 @@ public class PressureButton : MonoBehaviour
 {
     [Header("References")]
     public GameObject gate;
+    
+    [Tooltip("İşaretliyse buton basılınca objeyi gizlemek yerine GÖSTERİR (ör. gizli köprü).")]
+    public bool invert = false;
 
     private readonly HashSet<Collider> pressingColliders = new();
 
@@ -44,7 +47,7 @@ public class PressureButton : MonoBehaviour
         if (gate != null)
         {
             bool isPressed = pressingColliders.Count > 0;
-            gate.SetActive(!isPressed);
+            gate.SetActive(invert ? isPressed : !isPressed);
         }
     }
 }

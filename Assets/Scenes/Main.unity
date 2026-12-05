@@ -8544,6 +8544,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Room2_CD
       objectReference: {fileID: 0}
+    - target: {fileID: 4772040974760081604, guid: 723a8de181543804695b2a6df781b7f5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0999999
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

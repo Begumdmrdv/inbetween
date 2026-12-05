@@ -4220,9 +4220,9 @@ MonoBehaviour:
   timerCausesGameOver: 1
   mergeDistance: 3
   splitKey: 101
-  moveSpeed: 3.5
+  moveSpeed: 5
   splitJumpForce: 9
-  mergedJumpForce: 3
+  mergedJumpForce: 9
   showMergeMessages: 1
 --- !u!4 &1215233694
 Transform:

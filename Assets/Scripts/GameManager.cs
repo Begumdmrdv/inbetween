@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
     private Vector3 originalTimerScale;
     private AudioSource timerAudio;
     private int lastPlayedSecond = -1;
+    private bool timerActive = true;   // ODA 2: Sayaçsız bölgede bölününce false olur
 
     void Start()
     {
@@ -73,8 +74,8 @@ public class GameManager : MonoBehaviour
 
         if (isSplit)
         {
-            currentSplitTimer -= Time.deltaTime;
-            if (splitTimerText != null)
+            if (timerActive) currentSplitTimer -= Time.deltaTime;   // ODA 2: sayaçsız bölgede süre akmaz
+            if (timerActive && splitTimerText != null)
             {
                 float timeLeft = Mathf.Max(0f, currentSplitTimer);
 
@@ -109,7 +110,7 @@ public class GameManager : MonoBehaviour
             }
             if (splitTimerPanel != null)
             {
-                splitTimerPanel.SetActive(true);
+                splitTimerPanel.SetActive(timerActive);   // ODA 2: sayaçsız bölgede panel gizli
             }
 
             if (blobA == null || blobB == null)
@@ -120,7 +121,7 @@ public class GameManager : MonoBehaviour
                 return;
             }
             
-            if (currentSplitTimer <= 0f)
+            if (timerActive && currentSplitTimer <= 0f)   // ODA 2
             {
                 if (timerCausesGameOver)
                 {
@@ -187,9 +188,13 @@ public class GameManager : MonoBehaviour
         // SetBlobColor(blobB, Color.cyan);
 
         isSplit = true;
+
+        // ODA 2: Bölünme sayaçsız bir bölgede (NoSplitTimerZone) olduysa sayaç çalışmaz
+        timerActive = !NoSplitTimerZone.Contains(pos);
+
         if (splitTimerText != null)
         {
-            splitTimerText.gameObject.SetActive(true);
+            splitTimerText.gameObject.SetActive(timerActive);
         }
         currentSplitTimer = splitTimer;
         lastPlayedSecond = -1;

@@ -1,13 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// Üstüne robot veya kutu basınca Gate objesini gizler (Invert açıksa gösterir).
 public class PressureButton : MonoBehaviour
 {
     [Header("References")]
     public GameObject gate;
-    
+
     [Tooltip("İşaretliyse buton basılınca objeyi gizlemek yerine GÖSTERİR (ör. gizli köprü).")]
     public bool invert = false;
+
+    [Tooltip("İşaretliyse SADECE kutu basabilir, robotlar basamaz.")]
+    public bool boxOnly = false;
 
     private readonly HashSet<Collider> pressingColliders = new();
 
@@ -18,8 +22,10 @@ public class PressureButton : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<BlobController>() != null ||
-            other.CompareTag("Box"))
+        bool isBlob = other.GetComponentInParent<BlobController>() != null;
+        bool isBox = other.CompareTag("Box");
+
+        if (isBox || (isBlob && !boxOnly))
         {
             pressingColliders.Add(other);
             UpdateGate();

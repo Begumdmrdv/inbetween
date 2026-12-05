@@ -18,9 +18,11 @@ public class RoomDoor : MonoBehaviour
     public bool locked = false;
     [Tooltip("İsteğe bağlı: Bu obje AKTİFKEN kapı kilitli sayılır. PressureButton'ın Gate kutusuna verilirse butona basılınca kilit açılır.")]
     public GameObject lockObject;
+    [Tooltip("Ek kilitler: Bunlardan HERHANGİ BİRİ aktifken kapı kilitli sayılır. Her biri ayrı bir butona bağlanabilir.")]
+    public GameObject[] extraLocks;
     [Tooltip("İşaretliyse sadece birleşik robot geçebilir.")]
     public bool requireMerged = true;
-    [Tooltip("İşaretliyse: kilit (buton) bir kere açılınca kapı kalıcı olarak kilitsiz kalır.")]
+    [Tooltip("İşaretliyse: bir kilit (buton) bir kere açılınca o kilit kalıcı olarak açık kalır.")]
     public bool stayUnlocked = false;
 
     [Header("Işık Renkleri")]
@@ -52,12 +54,23 @@ public class RoomDoor : MonoBehaviour
 
     void Update()
     {
-
-        // Buton bir kere basıldıysa ve "açık kalsın" seçiliyse kilidi kalıcı olarak kaldır
-        if (stayUnlocked && lockObject != null && !lockObject.activeInHierarchy)
+        // Buton bir kere basıldıysa ve "açık kalsın" seçiliyse o kilidi kalıcı olarak kaldır
+        if (stayUnlocked)
         {
-            lockObject = null;
-            locked = false;
+            if (lockObject != null && !lockObject.activeInHierarchy)
+            {
+                lockObject = null;
+                locked = false;
+            }
+
+            if (extraLocks != null)
+            {
+                for (int i = 0; i < extraLocks.Length; i++)
+                {
+                    if (extraLocks[i] != null && !extraLocks[i].activeInHierarchy)
+                        extraLocks[i] = null;   // Bu kilit açıldı, bir daha kapanmaz
+                }
+            }
         }
 
         bool isLocked = IsLocked();
@@ -83,11 +96,19 @@ public class RoomDoor : MonoBehaviour
         }
     }
 
-
-
     bool IsLocked()
     {
-        return locked || (lockObject != null && lockObject.activeInHierarchy);
+        if (locked) return true;
+        if (lockObject != null && lockObject.activeInHierarchy) return true;
+
+        if (extraLocks != null)
+        {
+            foreach (GameObject g in extraLocks)
+            {
+                if (g != null && g.activeInHierarchy) return true;
+            }
+        }
+        return false;
     }
 
     bool IsBlobNearby()

@@ -282,12 +282,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1466107494033116777}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.3, y: 1, z: 100}
   m_LocalScale: {x: 0.6, y: 1, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 9086743588963465951}
+  m_Father: {fileID: 1133545469738131813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7326902108533488383
 MeshFilter:
@@ -365,10 +365,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5000001
+  m_Radius: 0.5
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1795836967989360367
 GameObject:
   m_ObjectHideFlags: 0
@@ -1105,6 +1105,7 @@ Transform:
   m_Children:
   - {fileID: 1970105538419355338}
   - {fileID: 9086743588963465951}
+  - {fileID: 8365226149527174022}
   m_Father: {fileID: 1883339404834570311}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8396530830473967780
@@ -2080,8 +2081,8 @@ Transform:
   m_GameObject: {fileID: 6108911036594068378}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.4, z: 0}
-  m_LocalScale: {x: 7, y: 1, z: 0.4}
+  m_LocalPosition: {x: 2.5, y: 0, z: 0}
+  m_LocalScale: {x: 5, y: 0.9, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9086743588963465951}
@@ -2990,11 +2991,10 @@ Transform:
   m_GameObject: {fileID: 8213510278303811539}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 1, z: 100}
+  m_LocalPosition: {x: 0.3, y: 0.55, z: 100}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8365226149527174022}
   - {fileID: 6209661914099902381}
   m_Father: {fileID: 1133545469738131813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3037,7 +3037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1d00dbe0d20c464493115291add5dd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinningObstacle
-  degreesPerSecond: 200
+  degreesPerSecond: 300
   axis: {x: 0, y: 1, z: 0}
 --- !u!1 &8260724307696396343
 GameObject:

@@ -178,14 +178,14 @@ public class GameManager : MonoBehaviour
         blobA.name = "BlobA";
         blobA.transform.localScale = Vector3.one * 0.7f;
         SetupController(blobA, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, splitJumpForce);
-        // SetBlobColor(blobA, Color.green);
+        SetBlobColor(blobA, Color.green);
 
         // Blob B: mavi, ok tuşları + Sağ Shift
         blobB = Instantiate(blobPrefab, pos + Vector3.right * 2.5f, Quaternion.identity);
         blobB.name = "BlobB";
         blobB.transform.localScale = Vector3.one * 0.7f;
         SetupController(blobB, KeyCode.LeftArrow, KeyCode.RightArrow, KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.RightShift, splitJumpForce);
-        // SetBlobColor(blobB, Color.cyan);
+        SetBlobColor(blobB, Color.cyan);
 
         isSplit = true;
 
@@ -323,7 +323,13 @@ public class GameManager : MonoBehaviour
         c.jumpForce = jumpForce;
     }
 
-    // Blob'un kendisini ve içindeki tüm parçaları (robotun gövdesi, gözü, kolları...) boyar
+    // Robotun gövdesini verilen renge doğru boyar (orijinal doku korunur).
+    // Göz ve vizör materyallerine dokunmaz.
+    [Header("Split Colors")]
+    [Range(0f, 1f)]
+    [Tooltip("Rengin ne kadar güçlü olacağı. 0 = orijinal, 1 = tamamen o renk")]
+    public float colorStrength = 0.6f;
+
     void SetBlobColor(GameObject blob, Color color)
     {
         Renderer[] renderers = blob.GetComponentsInChildren<Renderer>();
@@ -332,7 +338,16 @@ public class GameManager : MonoBehaviour
             Material[] mats = r.materials;   // her parçanın materyallerinin kopyası
             foreach (Material m in mats)
             {
-                m.color = color;
+                string n = m.name.ToLower();
+                if (n.Contains("eye") || n.Contains("visor")) continue;   // göz ve vizör kalsın
+
+                string prop = m.HasProperty("_BaseColor") ? "_BaseColor" : "_Color";
+                if (!m.HasProperty(prop)) continue;
+
+                Color original = m.GetColor(prop);
+                Color tinted = Color.Lerp(original, color, colorStrength);
+                tinted.a = original.a;
+                m.SetColor(prop, tinted);
             }
             r.materials = mats;
         }

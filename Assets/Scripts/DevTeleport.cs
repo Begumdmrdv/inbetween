@@ -4,7 +4,8 @@ using UnityEngine;
 // Build alınmış oyunda çalışmaz.
 public class DevTeleport : MonoBehaviour
 {
-    [Header("F6 / F7 / F8 ile ışınlanılacak noktalar")]
+    [Header("F5 / F6 / F7 / F8 ile ışınlanılacak noktalar")]
+    public Transform pointF5;
     public Transform pointF6;
     public Transform pointF7;
     public Transform pointF8;
@@ -13,7 +14,7 @@ public class DevTeleport : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;   // Win / Game Over ekranında çalışmasın
-
+        if (Input.GetKeyDown(KeyCode.F5)) Teleport(pointF5);
         if (Input.GetKeyDown(KeyCode.F6)) Teleport(pointF6);
         if (Input.GetKeyDown(KeyCode.F7)) Teleport(pointF7);
         if (Input.GetKeyDown(KeyCode.F8)) Teleport(pointF8);

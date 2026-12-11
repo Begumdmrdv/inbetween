@@ -14,6 +14,8 @@ public class PressureButton : MonoBehaviour
     public bool boxOnly = false;
 
     private readonly HashSet<Collider> pressingColliders = new();
+    //for bridge 1
+    public bool IsPressed => pressingColliders.Count > 0;
 
     private void Start()
     {

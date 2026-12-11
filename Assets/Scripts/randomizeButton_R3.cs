@@ -1,12 +1,18 @@
 
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class randomizeButton_R3 : MonoBehaviour
 {
     public Transform columnParent;
     public float cooldownDuration = 3f;
     public float maxHeightDifference = 4f;
+    public PathFinderR3 pathFinder;
+    public Color pathColor = Color.cyan;
+
+    private List<Renderer> pathRenderers = new List<Renderer>();
+    private List<Color> originalColors = new List<Color>();
 
     private bool isCoolingDown = false;
     private MazeGeneratorR3 mazeGenerator;
@@ -31,13 +37,48 @@ public class randomizeButton_R3 : MonoBehaviour
     {
         isCoolingDown = true;
 
-        // Path will be shown here later.
+        ShowPath();
 
         yield return new WaitForSeconds(cooldownDuration);
+
+        HidePath();
 
         RandomizeHeights();
 
         isCoolingDown = false;
+    }
+
+    void ShowPath()
+    {
+        List<Vector2Int> path = pathFinder.GetPath();
+
+        pathRenderers.Clear();
+        originalColors.Clear();
+
+        foreach (Vector2Int point in path)
+        {
+            string columnName = "Column_" + point.x + "_" + point.y;
+
+            Transform column = columnParent.Find(columnName);
+
+            if (column != null)
+            {
+                Renderer columnRenderer = column.GetComponent<Renderer>();
+
+                pathRenderers.Add(columnRenderer);
+                originalColors.Add(columnRenderer.material.color);
+
+                columnRenderer.material.color = pathColor;
+            }
+        }
+    }
+
+    void HidePath()
+    {
+        for (int i = 0; i < pathRenderers.Count; i++)
+        {
+            pathRenderers[i].material.color = originalColors[i];
+        }
     }
 
     void RandomizeHeights()

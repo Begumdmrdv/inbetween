@@ -13,9 +13,14 @@ public class PressureButton : MonoBehaviour
     [Tooltip("İşaretliyse SADECE kutu basabilir, robotlar basamaz.")]
     public bool boxOnly = false;
 
+    [Tooltip("Butondan inildikten sonra kaç saniye daha basılı sayılsın. 0 = hemen bırakır. (ör. kaçış deliği: 2)")]
+    public float releaseDelay = 0f;
+
     private readonly HashSet<Collider> pressingColliders = new();
-    //for bridge 1
-    public bool IsPressed => pressingColliders.Count > 0;
+    private float lastPressedTime = -999f;
+
+    // Başka script'ler (ör. ExtendingBridge) butonun durumunu buradan okur
+    public bool IsPressed => pressingColliders.Count > 0 || Time.time - lastPressedTime < releaseDelay;
 
     private void Start()
     {
@@ -52,10 +57,11 @@ public class PressureButton : MonoBehaviour
 
     private void UpdateGate()
     {
+        if (pressingColliders.Count > 0) lastPressedTime = Time.time;
+
         if (gate != null)
         {
-            bool isPressed = pressingColliders.Count > 0;
-            gate.SetActive(invert ? isPressed : !isPressed);
+            gate.SetActive(invert ? IsPressed : !IsPressed);
         }
     }
 }

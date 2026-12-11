@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
     public void PlayGame()
     {
         Time.timeScale = 1f;   
+        Checkpoint.Clear();
         SceneManager.LoadScene(gameSceneName);
     }
 

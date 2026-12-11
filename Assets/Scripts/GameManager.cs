@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
         
         if (blobPrefab != null && spawnPoint != null)
         {
-            GameObject initialBlob = Instantiate(blobPrefab, spawnPoint.position, Quaternion.identity);
+            GameObject initialBlob = Instantiate(blobPrefab, Checkpoint.GetSpawn(spawnPoint.position), Quaternion.identity);
             initialBlob.name = "Blob";
             SetupController(initialBlob, KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, mergedJumpForce);
 
@@ -372,9 +372,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    [Header("Respawn")]
+    [Tooltip("İşaretliyse düşünce Game Over ekranı çıkmaz, kısa süre sonra son checkpoint'te doğar.")]
+    public bool autoRespawn = true;
+    public float respawnDelay = 1f;
+    private bool respawning;
+
     public void GameOver(string reason)
     {
         Debug.Log("GAME OVER: " + reason);
+
+        if (autoRespawn)
+    {
+        if (respawning) return;
+        respawning = true;
+        Invoke("ReloadScene", respawnDelay);
+        return;
+    }
 
         if (UIManager.Instance != null)
         {

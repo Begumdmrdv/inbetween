@@ -18,7 +18,7 @@ public class StartHint : MonoBehaviour
 
     void Start()
     {
-        //if (Checkpoint.HasCheckpoint) { gameObject.SetActive(false); return; }
+        if (Checkpoint.HasCheckpoint) { gameObject.SetActive(false); return; }
         
         group = GetComponent<CanvasGroup>();
         group.alpha = 1f;

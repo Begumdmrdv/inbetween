@@ -73,7 +73,9 @@ public class CameraController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape)) cursorReleased = true;
         if (cursorReleased && Input.GetMouseButtonDown(0)) cursorReleased = false;
 
-        SetCursorLocked(!paused && !cursorReleased);
+        // Sol Alt basılıyken fare görünür olur: sağ üstteki butonlara tıklanabilir
+        bool altHeld = Input.GetKey(KeyCode.LeftAlt);
+        SetCursorLocked(!paused && !cursorReleased && !altHeld);
 
         // Takip ettiğimiz robot silindiyse (bölünme/birleşme) yenisini bul
         if (currentTarget == null)
@@ -85,7 +87,7 @@ public class CameraController : MonoBehaviour
         if (!paused)
         {
             if (Input.GetKeyDown(switchTargetKey)) SwitchTarget();
-            if (!cursorReleased) HandleMouse();
+            if (!cursorReleased && !altHeld) HandleMouse();
         }
 
         UpdateCameraPosition();

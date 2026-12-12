@@ -48,6 +48,7 @@ public class BlobController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // oyun durmuşsa (Pause / Win / Game Over) tuşları dinleme
         moveInputX = 0f;
         if (Input.GetKey(leftKey)) moveInputX = -1f;
         if (Input.GetKey(rightKey)) moveInputX = 1f;

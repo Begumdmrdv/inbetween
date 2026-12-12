@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // oyun durmuşsa (Pause / Win / Game Over) tuşları dinleme
         if (Time.timeScale == 0f) return;   // Oyun durmuşsa (Win/Game Over) hiçbir şey yapma
         if (Input.GetKeyDown(splitKey) && !isSplit)
         {

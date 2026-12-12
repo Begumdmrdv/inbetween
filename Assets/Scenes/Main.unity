@@ -26241,7 +26241,7 @@ MonoBehaviour:
   mergedJumpForce: 9
   showMergeMessages: 1
   colorStrength: 0.6
-  autoRespawn: 1
+  autoRespawn: 0
   respawnDelay: 1
 --- !u!4 &1215233694
 Transform:

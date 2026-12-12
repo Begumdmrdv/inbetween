@@ -3038,7 +3038,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1d00dbe0d20c464493115291add5dd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinningObstacle
-  degreesPerSecond: 300
+  degreesPerSecond: 100
   axis: {x: 0, y: 1, z: 0}
 --- !u!1 &8260724307696396343
 GameObject:

@@ -66,6 +66,8 @@ public class BlobController : MonoBehaviour
 
     void FixedUpdate()
     {
+        rb.angularVelocity = Vector3.zero;   // çarpmalardan gelen dönmeyi her karede sıfırla
+        
         if (groundCheck != null)
         {
             isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);

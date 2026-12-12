@@ -3386,9 +3386,9 @@ RectTransform:
   - {fileID: 1201084995}
   - {fileID: 998599447}
   - {fileID: 530091308}
-  - {fileID: 1802767358}
-  - {fileID: 38573421}
   - {fileID: 1100055013}
+  - {fileID: 38573421}
+  - {fileID: 1802767358}
   - {fileID: 776762200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

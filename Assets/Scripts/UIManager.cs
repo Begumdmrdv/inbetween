@@ -74,6 +74,7 @@ public class UIManager : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
+        Checkpoint.Clear();     // Menüden yeni oyuna başlayınca en baştan başlasın
         SceneManager.LoadScene(mainMenuSceneName);
     }
 

@@ -127,6 +127,7 @@ public class PauseMenu : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
+        GameManager.lives = 3;
         Checkpoint.Clear();                   // Menüden yeni oyun başlayınca en baştan başlasın
         SceneManager.LoadScene(mainMenuSceneName);
     }

@@ -74,6 +74,8 @@ public class UIManager : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
+        GameManager.lives = 3;
+        
         Checkpoint.Clear();     // Menüden yeni oyuna başlayınca en baştan başlasın
         SceneManager.LoadScene(mainMenuSceneName);
     }
@@ -82,6 +84,10 @@ public class UIManager : MonoBehaviour
     public void RestartLevel()
     {
         Time.timeScale = 1f;
+        
+        GameManager.lives = 3;
+        Checkpoint.Clear();
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

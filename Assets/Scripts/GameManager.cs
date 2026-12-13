@@ -378,18 +378,30 @@ public class GameManager : MonoBehaviour
     public bool autoRespawn = true;
     public float respawnDelay = 1f;
     private bool respawning;
+    
+    public static int lives = 3;
 
     public void GameOver(string reason)
     {
         Debug.Log("GAME OVER: " + reason);
 
-        if (autoRespawn)
-    {
+        // Prevent losing multiple lives at once
         if (respawning) return;
+
         respawning = true;
-        Invoke("ReloadScene", respawnDelay);
-        return;
-    }
+
+        // Lose one life
+        lives = lives - 1;
+
+        Debug.Log("Remaining lives: " + lives);
+
+        // Respawn if the player has lives left
+        if (lives > 0)
+        {
+            Invoke("ReloadScene", respawnDelay);
+            return;
+        }
+
 
         if (UIManager.Instance != null)
         {

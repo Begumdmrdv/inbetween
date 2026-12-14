@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1642188001225691276}
   - component: {fileID: 7905143817471133911}
   - component: {fileID: 8464937403346559659}
+  - component: {fileID: 816848410193592068}
   m_Layer: 6
   m_Name: PushableBox
   m_TagString: Box
@@ -141,6 +142,20 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &816848410193592068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695641967966695763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3c40b3a21a92482aa3f98a9db9b3c2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoxRespawn
+  fallLimit: -15
+  dropHeight: 20
 --- !u!1001 &9181263724930963078
 PrefabInstance:
   m_ObjectHideFlags: 0

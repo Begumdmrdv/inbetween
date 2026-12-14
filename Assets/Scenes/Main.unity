@@ -26294,10 +26294,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   blobPrefab: {fileID: 6213806606251199438, guid: 1ed22a0c278834c44a6ba3ee3ab0fb70, type: 3}
   spawnPoint: {fileID: 2006113228}
-  splitTimerText: {fileID: 0}
-  splitTimerPanel: {fileID: 0}
-  splitTimer: 45
-  timerCausesGameOver: 0
   mergeDistance: 3
   splitKey: 101
   moveSpeed: 5
@@ -30498,6 +30494,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 816848410193592068, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: dropHeight
+      value: 18.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1695641967966695763, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
       propertyPath: m_Name
       value: PushableBox

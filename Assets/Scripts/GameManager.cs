@@ -1,19 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     [Header("References")]
     public GameObject blobPrefab;
     public Transform spawnPoint;
-    public TMP_Text splitTimerText;
-    public GameObject splitTimerPanel;
 
     [Header("Split Settings")]
-    public float splitTimer = 30f;
-    [Tooltip("İşaretliyse süre dolunca Game Over olur. İşaretsizse robotlar başlangıç noktasına dönüp birleşir.")]
-    public bool timerCausesGameOver = false;
     public float mergeDistance = 3.0f;
     public KeyCode splitKey = KeyCode.E;
 
@@ -28,28 +22,11 @@ public class GameManager : MonoBehaviour
     private GameObject blobA;
     private GameObject blobB;
     private bool isSplit = false;
-    private float currentSplitTimer;
     private bool hasShownCloseMessage = false;
-    private Vector3 splitStartPosition;
-    private Vector3 originalTimerScale;
-    private AudioSource timerAudio;
-    private int lastPlayedSecond = -1;
-    private bool timerActive = true;   // ODA 2: Sayaçsız bölgede bölününce false olur
 
     void Start()
     {
-        timerAudio = GetComponent<AudioSource>();
-        if (splitTimerText != null)
-        {
-            originalTimerScale = splitTimerText.rectTransform.localScale;
-            splitTimerText.gameObject.SetActive(false);
-        }
-        
-        if (splitTimerPanel != null)
-        {
-            splitTimerPanel.SetActive(false);
-        }
-        
+        // Robotu son checkpoint'te (yoksa başlangıç noktasında) oluştur
         if (blobPrefab != null && spawnPoint != null)
         {
             GameObject initialBlob = Instantiate(blobPrefab, Checkpoint.GetSpawn(spawnPoint.position), Quaternion.identity);
@@ -67,7 +44,8 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;   // oyun durmuşsa (Pause / Win / Game Over) tuşları dinleme
-        if (Time.timeScale == 0f) return;   // Oyun durmuşsa (Win/Game Over) hiçbir şey yapma
+
+        // E: birleşikken böl
         if (Input.GetKeyDown(splitKey) && !isSplit)
         {
             SplitBlob();
@@ -75,64 +53,12 @@ public class GameManager : MonoBehaviour
 
         if (isSplit)
         {
-            if (timerActive) currentSplitTimer -= Time.deltaTime;   // ODA 2: sayaçsız bölgede süre akmaz
-            if (timerActive && splitTimerText != null)
-            {
-                float timeLeft = Mathf.Max(0f, currentSplitTimer);
-
-                splitTimerText.text = Mathf.CeilToInt(timeLeft).ToString();
-                
-                int currentSecond = Mathf.CeilToInt(timeLeft);
-
-                if (currentSecond <= 5 &&
-                    currentSecond > 0 &&
-                    currentSecond != lastPlayedSecond)
-                {
-                    if (timerAudio != null)
-                    {
-                        timerAudio.Play();
-                    }
-
-                    lastPlayedSecond = currentSecond;
-                }
-
-                if (timeLeft <= 5f)
-                {
-                    splitTimerText.color = Color.red;
-
-                    float pulse = 1f + Mathf.Sin(Time.time * 6f) * 0.08f;
-                    splitTimerText.rectTransform.localScale = originalTimerScale * pulse;
-                }
-                else
-                {
-                    splitTimerText.color = Color.white;
-                    splitTimerText.rectTransform.localScale = originalTimerScale;
-                }
-            }
-            if (splitTimerPanel != null)
-            {
-                splitTimerPanel.SetActive(timerActive);   // ODA 2: sayaçsız bölgede panel gizli
-            }
-
+            // Robotlardan biri yok olduysa (ör. düştü) bölünmüş durumu sıfırla
             if (blobA == null || blobB == null)
             {
                 Debug.LogWarning("One blob was destroyed! Resetting split state.");
                 isSplit = false;
                 hasShownCloseMessage = false;
-                return;
-            }
-            
-            if (timerActive && currentSplitTimer <= 0f)   // ODA 2
-            {
-                if (timerCausesGameOver)
-                {
-                    GameOver("You ran out of time");
-                    return;
-                }
-                blobA.transform.position = splitStartPosition;
-                blobB.transform.position = splitStartPosition;
-
-                MergeBlobs();
                 return;
             }
 
@@ -152,6 +78,7 @@ public class GameManager : MonoBehaviour
                 hasShownCloseMessage = false;
             }
 
+            // İki robot yeterince yakınsa, araları açıksa ve yer müsaitse birleştir
             if (distance < mergeDistance &&
                 !IsMergeBlocked() &&
                 CanMergeSafely())
@@ -171,7 +98,6 @@ public class GameManager : MonoBehaviour
         }
 
         Vector3 pos = originalBlob.transform.position;
-        splitStartPosition = pos;
         Destroy(originalBlob);
 
         // Blob A: yeşil, WASD + Space
@@ -189,16 +115,6 @@ public class GameManager : MonoBehaviour
         SetBlobColor(blobB, Color.cyan);
 
         isSplit = true;
-
-        // ODA 2: Bölünme sayaçsız bir bölgede (NoSplitTimerZone) olduysa sayaç çalışmaz
-        timerActive = !NoSplitTimerZone.Contains(pos);
-
-        if (splitTimerText != null)
-        {
-            splitTimerText.gameObject.SetActive(timerActive);
-        }
-        currentSplitTimer = splitTimer;
-        lastPlayedSecond = -1;
         hasShownCloseMessage = false;
 
         Debug.Log("BLOB SPLIT! Green: WASD + Space | Cyan: Arrows + Right Shift");
@@ -225,16 +141,6 @@ public class GameManager : MonoBehaviour
         //SetBlobColor(mergedBlob, Color.green);
 
         isSplit = false;
-        if (splitTimerText != null)
-        {
-            splitTimerText.gameObject.SetActive(false);
-        }
-        
-        if (splitTimerPanel != null)
-        {
-            splitTimerPanel.SetActive(false);
-        }
-        
         hasShownCloseMessage = false;
 
         Debug.Log("BLOBS MERGED! Press E to split again.");

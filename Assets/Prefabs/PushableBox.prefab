@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoxRespawn
   fallLimit: -15
-  dropHeight: 20
+  dropHeight: 18.5
 --- !u!1001 &9181263724930963078
 PrefabInstance:
   m_ObjectHideFlags: 0

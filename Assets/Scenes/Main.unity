@@ -35369,6 +35369,10 @@ PrefabInstance:
       propertyPath: gate
       value: 
       objectReference: {fileID: 972943540}
+    - target: {fileID: 828655038396961108, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
+      propertyPath: releaseDelay
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7099412704938754869, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6

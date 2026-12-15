@@ -36,7 +36,6 @@ public class PauseMenu : MonoBehaviour
     public Button backButton;
 
     [Header("Tuşlar")]
-    public KeyCode pauseKey = KeyCode.Escape;
     public KeyCode altPauseKey = KeyCode.P;
 
     [Header("Sahne")]
@@ -80,7 +79,7 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(pauseKey) || Input.GetKeyDown(altPauseKey))
+        if (Input.GetKeyDown(altPauseKey))
         {
             if (isPaused && settingsPanel != null && settingsPanel.activeSelf) CloseSettings();   // Ayarlardaysa önce geri dön
             else TogglePause();

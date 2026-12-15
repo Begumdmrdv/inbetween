@@ -48,6 +48,10 @@ public class MazeGeneratorR3 : MonoBehaviour
                 );
 
                 column.layer = LayerMask.NameToLayer("Ground");
+
+                FallingColumnR3 fallingColumn = column.AddComponent<FallingColumnR3>();
+
+                fallingColumn.canFall = true;
             }
         }
     }

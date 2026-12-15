@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// SADECE TEST İÇİN: Play'deyken F6 / F7 / F8 ile robot(lar)ı ilgili noktaya ışınlar.
+// SADECE TEST İÇİN: Play'deyken F6 / F7 / F8 /F9 ile robot(lar)ı ilgili noktaya ışınlar.
 // Build alınmış oyunda çalışmaz.
 public class DevTeleport : MonoBehaviour
 {
@@ -9,6 +9,7 @@ public class DevTeleport : MonoBehaviour
     public Transform pointF6;
     public Transform pointF7;
     public Transform pointF8;
+    public Transform pointF12;
 
 #if UNITY_EDITOR
     void Update()
@@ -18,6 +19,7 @@ public class DevTeleport : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F6)) Teleport(pointF6);
         if (Input.GetKeyDown(KeyCode.F7)) Teleport(pointF7);
         if (Input.GetKeyDown(KeyCode.F8)) Teleport(pointF8);
+        if (Input.GetKeyDown(KeyCode.F9)) Teleport(pointF12);
     }
 
     void Teleport(Transform target)

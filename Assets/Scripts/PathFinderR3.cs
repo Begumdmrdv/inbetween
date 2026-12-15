@@ -17,6 +17,7 @@ public class PathFinderR3 : MonoBehaviour
     private int columnCount;
     public int maxPathLength = 20;
 
+
     void Start()
     {
         MazeGeneratorR3 maze = columnParent.GetComponent<MazeGeneratorR3>();
@@ -26,7 +27,12 @@ public class PathFinderR3 : MonoBehaviour
 
         ChooseStartAndEnd();
 
-        FindPathFrom(startPoint.x, startPoint.y);
+        bool pathFound = FindPathFrom(startPoint.x, startPoint.y);
+
+        if (pathFound)
+        {
+            SetSafeColumns();
+        }
     }
 
     void ChooseStartAndEnd()
@@ -36,6 +42,27 @@ public class PathFinderR3 : MonoBehaviour
 
         startPoint = new Vector2Int(0, startCol);
         endPoint = new Vector2Int(rows - 1, endCol);
+    }
+
+    void SetSafeColumns()
+    {
+    foreach (Vector2Int point in savedPath)
+    {
+        string columnName = "Column_" + point.x + "_" + point.y; 
+        //path üzerindeki columnların isimlerini alıyor
+
+        Transform column = columnParent.Find(columnName);
+
+        if (column != null)
+        {
+            FallingColumnR3 fallingColumn = column.GetComponent<FallingColumnR3>();
+
+            if (fallingColumn != null)
+            {
+                fallingColumn.canFall = false;
+            }
+        }
+    }
     }
 
     bool FindPathFrom(int row, int col)
@@ -70,6 +97,7 @@ public class PathFinderR3 : MonoBehaviour
                 int nextCol = col + colChange;
 
                 string columnName = "Column_" + nextRow + "_" + nextCol;
+                //bu komşuların iismlerini almak için 
 
                 Transform nextColumn = columnParent.Find(columnName);
 

@@ -286,6 +286,12 @@ public class GameManager : MonoBehaviour
     private bool respawning;
     
     public static int lives = 3;
+    
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetLivesOnPlay()
+    {
+        lives = 3;
+    }
 
     public void GameOver(string reason)
     {

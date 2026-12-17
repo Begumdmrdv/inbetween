@@ -1,64 +1,58 @@
 using UnityEngine;
 
-// Checkpoint: Robot bu kutunun içine girince kayıt noktası olur.
-// Ölünce (Retry / sahne yeniden yüklenince) robot en son checkpoint'te doğar.
-// Ana menüden "Play" deyince checkpoint sıfırlanır (MainMenu'de Checkpoint.Clear() çağrılır).
-// Collider kullanmaz (NoSplitTimerZone gibi): kutu Scene ekranında camgöbeği çerçeveyle görünür.
+// checkpoint mantigi her checkpointin bir orderi var . ilerledikce order artiyor olunce buyuk numaradan doguyorsun.
+// collider yok, kutu sadece scene ekranında camgöbeği çerçeve olarak görünüyor
 public class Checkpoint : MonoBehaviour
 {
-    [Tooltip("Tetikleme alanının boyutu (objenin pozisyonu merkezdir).")]
-    public Vector3 size = new Vector3(10f, 6f, 4f);
-
-    [Tooltip("Robotun doğacağı nokta. Boş bırakılırsa bu objenin pozisyonu kullanılır.")]
-    public Transform respawnPoint;
-
-    [Tooltip("Sıra numarası: Oda 2 = 1, Oda 3 = 2... Geri dönen oyuncu eski checkpoint'i tekrar almasın diye.")]
+    public Vector3 size = new Vector3(10f, 6f, 4f);   
+    public Transform respawnPoint;                      // bossa bu konumda dogar 
     public int order = 1;
 
-    // Sahne yeniden yüklenince de korunur (static)
-    public static bool HasCheckpoint { get; private set; }
-    public static Vector3 SavedPosition { get; private set; }
-    private static int savedOrder = -1;
+    // static = sahne baştan yüklenince bile unutulmuyor (ölünce sahne yeniden yükleniyor)
+    public static bool HasCheckpoint;
+    public static Vector3 SavedPosition;
+    static int savedOrder = -1;
 
-    // Editörde Play'e her basışta temiz başlasın
+    // editörde her play'de sıfırla, projede static'ler kendiliğinden sıfırlanmıyor
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { Clear(); }
 
+    // ana menü ve retry çağırıyor: en baştan başla
     public static void Clear()
     {
         HasCheckpoint = false;
-        SavedPosition = Vector3.zero;
         savedOrder = -1;
     }
 
-    // GameManager robotu doğururken bunu kullanır
+    // gamemanager robotu doğururken soruyor: checkpoint varsa orası, yoksa başlangıc
     public static Vector3 GetSpawn(Vector3 defaultPosition)
     {
-        return HasCheckpoint ? SavedPosition : defaultPosition;
+        if (HasCheckpoint) return SavedPosition;
+        return defaultPosition;
     }
 
     void Update()
     {
-        if (order <= savedOrder) return;   // Bu checkpoint ya da daha ilerisi zaten alındı
+        if (order <= savedOrder) return;   // bu ya da daha ilerisi zaten alınmıs
 
-        Bounds b = new Bounds(transform.position, size);
-        foreach (BlobController blob in FindObjectsByType<BlobController>())
+        Bounds area = new Bounds(transform.position, size);
+        foreach (BlobController robot in FindObjectsByType<BlobController>())
         {
-            if (!b.Contains(blob.transform.position)) continue;
-
-            HasCheckpoint = true;
-            SavedPosition = respawnPoint != null ? respawnPoint.position : transform.position;
-            savedOrder = order;
-            Debug.Log($"Checkpoint alındı: {name}");
-            break;
+            if (area.Contains(robot.transform.position))
+            {
+                HasCheckpoint = true;
+                SavedPosition = respawnPoint != null ? respawnPoint.position : transform.position;
+                savedOrder = order;
+                Debug.Log("Checkpoint alındı: " + name);
+                return;
+            }
         }
     }
 
+    // scene ekranında alanı çiz (oyunda görünmüyor)
     void OnDrawGizmos()
     {
-        Gizmos.color = new Color(0.2f, 0.9f, 1f, 0.7f);
+        Gizmos.color = Color.cyan;
         Gizmos.DrawWireCube(transform.position, size);
-        Vector3 p = respawnPoint != null ? respawnPoint.position : transform.position;
-        Gizmos.DrawSphere(p, 0.3f);
     }
 }

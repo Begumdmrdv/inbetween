@@ -1,113 +1,96 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// Üstüne robot veya kutu basınca Gate objesini gizler (Invert açıksa gösterir).
-// Butonun ışıkları durumu gösterir:
-//   KIRMIZI = kimse basmıyor
-//   YEŞİL   = üstünde robot/kutu var
-//   KIRMIZI-SİYAH YANIP SÖNME = inildi, Release Delay süresi doluyor (son 2 sn hızlanır)
+// basinc butonu. ustunde robot ya da kutu durdugu surece gate objesini kapatiyor
+// (kapi kilidi, delik kapagi gibi). invert acik olursa tersini yapiyor, basinca aciyor
+// isik renkleri: kirmizi bos, yesil basili, kirmizi siyah yanip sonuyorsa sure doluyor
 public class PressureButton : MonoBehaviour
 {
-    [Header("References")]
-    public GameObject gate;
-
-    [Tooltip("İşaretliyse buton basılınca objeyi gizlemek yerine GÖSTERİR (ör. gizli köprü).")]
+    public GameObject gate;            // butonun actigi kapattigi obje
     public bool invert = false;
+    public bool boxOnly = false;       // isaretliyse robotlar basamiyor sadece kutu
+    public float releaseDelay = 0f;    // inince birkac sn daha basili kalsin istersen. kacis deliginde 5
 
-    [Tooltip("İşaretliyse SADECE kutu basabilir, robotlar basamaz.")]
-    public bool boxOnly = false;
-
-    [Tooltip("Butondan inildikten sonra kaç saniye daha basılı sayılsın. 0 = hemen bırakır. (ör. kaçış deliği: 5)")]
-    public float releaseDelay = 0f;
-
-    [Header("Işık Renkleri")]
     public Color offColor = Color.red;
     public Color onColor = Color.green;
 
-    private readonly HashSet<Collider> pressingColliders = new();
-    private float lastPressedTime = -999f;
+    // butonun ustunde duranlar. ayni anda iki robot ve kutu olabilir o yuzden tek degisken yetmiyor
+    HashSet<Collider> onButton = new HashSet<Collider>();
+    float lastPressedTime = -999f;    // en son ne zaman ustunde biri vardi
+    List<Material> lights = new List<Material>();
 
-    // Modeldeki parlayan ışık parçalarının malzemeleri (rengini bunlarla değiştiriyoruz)
-    private readonly List<Material> lightMaterials = new();
-
-    // Başka script'ler (ör. ExtendingBridge) butonun durumunu buradan okur
-    public bool IsPressed => pressingColliders.Count > 0 || Time.time - lastPressedTime < releaseDelay;
-
-    private void Start()
+    // kopru ve kapi bu degere bakiyor
+    // ustunde biri varsa ya da inmesinin ustunden releaseDelay kadar zaman gecmediyse basili sayiliyor
+    public bool IsPressed
     {
-        // Buton modelindeki ışıkların malzemesinin adı "Cyan". Onları bulup listeye ekliyoruz.
-        foreach (Renderer r in GetComponentsInChildren<Renderer>())
-        {
-            foreach (Material m in r.materials)
-            {
-                if (m.name.StartsWith("Cyan")) lightMaterials.Add(m);
-            }
-        }
-
-        UpdateGate();
+        get { return onButton.Count > 0 || Time.time - lastPressedTime < releaseDelay; }
     }
 
-    private void OnTriggerEnter(Collider other)
+    void Start()
     {
-        bool isBlob = other.GetComponentInParent<BlobController>() != null;
+        // buton modelindeki isiklarin malzemesinin adi Cyan, rengini degistirmek icin bunlari topluyorum
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+            foreach (Material m in r.materials)
+                if (m.name.StartsWith("Cyan")) lights.Add(m);
+
+        UpdateButton();
+    }
+
+    // butonun collideri trigger. biri girince burasi calisiyor
+    void OnTriggerEnter(Collider other)
+    {
+        bool isRobot = other.GetComponentInParent<BlobController>() != null;
         bool isBox = other.CompareTag("Box");
 
-        if (isBox || (isBlob && !boxOnly))
-        {
-            pressingColliders.Add(other);
-            UpdateGate();
-        }
+        if (isBox || (isRobot && !boxOnly))
+            onButton.Add(other);
     }
 
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
-        pressingColliders.Remove(other);
-        UpdateGate();
+        onButton.Remove(other);
     }
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
-        // Yok olan / kapanan objeleri (ör. birleşince silinen robot) listeden çıkar
-        pressingColliders.RemoveWhere(collider =>
-            collider == null ||
-            !collider.enabled ||
-            !collider.gameObject.activeInHierarchy);
+        // robotlar birlesince eski parcalar siliniyor ve exit calismiyor, listede kaliyorlar
+        // o yuzden silinmis ya da kapanmis olanlari burada listeden cikariyorum
+        onButton.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
 
-        UpdateGate();
+        UpdateButton();
     }
 
-    private void UpdateGate()
+    void UpdateButton()
     {
-        if (pressingColliders.Count > 0) lastPressedTime = Time.time;
+        // ustunde biri oldugu surece zamani guncelliyorum, inince sayac buradan basliyor
+        if (onButton.Count > 0) lastPressedTime = Time.time;
 
         if (gate != null)
-        {
             gate.SetActive(invert ? IsPressed : !IsPressed);
-        }
 
-        UpdateColor();
+        SetLightColor(GetColor());
     }
 
-    private void UpdateColor()
+    Color GetColor()
     {
-        Color c;
-        if (pressingColliders.Count > 0) c = onColor;     // üstünde biri var
-        else if (IsPressed)                               // inildi, süre doluyor: sarı yanıp söner
-        {
-            float remaining = releaseDelay - (Time.time - lastPressedTime);
-            float blinkSpeed = remaining < 2f ? 8f : 3f;  // son 2 saniyede hızlanır
-            bool blinkOn = Mathf.Repeat(Time.time * blinkSpeed, 1f) < 0.5f;
-            c = blinkOn ? offColor : Color.black;
-        }               // inildi, süre doluyor
-        else c = offColor;                                // boşta
+        if (onButton.Count > 0) return onColor;
+        if (!IsPressed) return offColor;
 
-        foreach (Material m in lightMaterials)
+        // buraya geldiyse robot inmis ama sure daha bitmemis, yanip sonsun
+        // son 2 saniyede daha hizli yanip sonuyor ki oyuncu acele etsin
+        float remaining = releaseDelay - (Time.time - lastPressedTime);
+        float speed = remaining < 2f ? 8f : 3f;
+        bool lightOn = Mathf.Repeat(Time.time * speed, 1f) < 0.5f;
+        return lightOn ? offColor : Color.black;
+    }
+
+    void SetLightColor(Color c)
+    {
+        // isiklarin rengini (baseColor) ve parlamasini (emissive) ayni renge cevirme
+        foreach (Material m in lights)
         {
-            // Model glTF olarak geldiği için renk adları farklı olabiliyor, ikisini de deniyoruz
-            if (m.HasProperty("baseColorFactor")) m.SetColor("baseColorFactor", c);
-            if (m.HasProperty("emissiveFactor")) m.SetColor("emissiveFactor", c);
-            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
-            if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", c);
+            m.SetColor("baseColorFactor", c);
+            m.SetColor("emissiveFactor", c);
         }
     }
 }

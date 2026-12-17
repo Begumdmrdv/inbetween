@@ -1,25 +1,22 @@
 using UnityEngine;
 
-// Kutu haritadan aşağı düşerse, başladığı yerin biraz yukarısında yeniden belirir
-// ve oraya "gökten" düşer. Böylece kutu kaybolup bulmaca kilitlenmez.
+// kutu mapten duserse asagi dusus gozukuyor sonra yukaridan duserek eski yerine geri geliyor
+// not: dropHeight baslangic yuksekligine ekleniyor. toplami camdan az olmali yoksa cama carpar 
 [RequireComponent(typeof(Rigidbody))]
 public class BoxRespawn : MonoBehaviour
 {
-    [Tooltip("Kutu bu yüksekliğin altına inerse düşmüş sayılır.")]
-    public float fallLimit = -5f;
+    public float fallLimit = -5f;   // asagi dusme siniri 
+    public float dropHeight = 6f;   // yukaridan tekrar olusma yuksekligi 
 
-    [Tooltip("Başlangıç noktasının kaç birim yukarısından tekrar düşsün.")]
-    public float dropHeight = 6f;
-
-    private Rigidbody rb;
-    private Vector3 startPosition;
-    private Quaternion startRotation;
+    Rigidbody rb;
+    Vector3 startPosition;
+    Quaternion startRotation;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
 
-        // Oyun başladığında kutunun durduğu yeri hatırla
+        // oyun basindaki kutunun yeri 
         startPosition = transform.position;
         startRotation = transform.rotation;
     }
@@ -27,21 +24,18 @@ public class BoxRespawn : MonoBehaviour
     void FixedUpdate()
     {
         if (transform.position.y < fallLimit)
-        {
             Respawn();
-        }
     }
 
     void Respawn()
     {
-        // Düşüş hızını sıfırla, yoksa yeni yerinde de hızla düşmeye devam eder
+        // hizini sifirla yoksa eski hizdan dusmeye devam eder.
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        // Başlangıç noktasının yukarısına taşı
         rb.position = startPosition + Vector3.up * dropHeight;
         rb.rotation = startRotation;
 
-        Debug.Log(name + " düştü, başlangıç noktasına geri geldi.");
+        Debug.Log(name + " respawned");
     }
 }

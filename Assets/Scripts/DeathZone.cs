@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Haritanın altındaki görünmez alan: robot buraya düşerse Game Over
 public class DeathZone : MonoBehaviour
 {
     public string reason = "You fell into the void";

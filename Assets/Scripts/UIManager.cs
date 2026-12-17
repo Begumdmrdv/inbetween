@@ -31,22 +31,6 @@ public class UIManager : MonoBehaviour
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
     }
 
-    void Update()
-    {
-#if UNITY_EDITOR
-        // TEST KISAYOLLARI (sadece editörde çalışır)
-        if (Input.GetKeyDown(KeyCode.F9))
-        {
-            GameManager gm = FindAnyObjectByType<GameManager>();
-            if (gm != null) gm.WinLevel();
-        }
-        if (Input.GetKeyDown(KeyCode.F10))
-        {
-            GameManager gm = FindAnyObjectByType<GameManager>();
-            if (gm != null) gm.GameOver("Test: Game Over");
-        }
-#endif
-    }
 
     // Kazanınca çağrılır
     public void ShowWin()

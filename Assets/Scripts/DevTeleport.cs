@@ -1,25 +1,26 @@
 using UnityEngine;
 
-// SADECE TEST İÇİN: Play'deyken F6 / F7 / F8 /F9 ile robot(lar)ı ilgili noktaya ışınlar.
+// SADECE TEST İÇİN: Play'deyken F1, F2, F3 ... tuşlarıyla robot(lar)ı oyundaki noktalara ışınlar.
+// Listedeki 1. nokta = F1, 2. nokta = F2 ... (en fazla 12). Mac'te fn + F tuşu.
 // Build alınmış oyunda çalışmaz.
 public class DevTeleport : MonoBehaviour
 {
-    [Header("F5 / F6 / F7 / F8 ile ışınlanılacak noktalar")]
-    public Transform pointF5;
-    public Transform pointF6;
-    public Transform pointF7;
-    public Transform pointF8;
-    public Transform pointF12;
+    [Tooltip("Sırayla: Element 0 = F1, Element 1 = F2 ...")]
+    public Transform[] points;
 
 #if UNITY_EDITOR
     void Update()
     {
-        if (Time.timeScale == 0f) return;   // Win / Game Over ekranında çalışmasın
-        if (Input.GetKeyDown(KeyCode.F5)) Teleport(pointF5);
-        if (Input.GetKeyDown(KeyCode.F6)) Teleport(pointF6);
-        if (Input.GetKeyDown(KeyCode.F7)) Teleport(pointF7);
-        if (Input.GetKeyDown(KeyCode.F8)) Teleport(pointF8);
-        if (Input.GetKeyDown(KeyCode.F9)) Teleport(pointF12);
+        if (Time.timeScale == 0f) return;   // Pause / Win / Game Over ekranında çalışmasın
+
+        for (int i = 0; i < points.Length && i < 12; i++)
+        {
+            // KeyCode.F1 + 1 = F2, KeyCode.F1 + 2 = F3 ...
+            if (Input.GetKeyDown(KeyCode.F1 + i))
+            {
+                Teleport(points[i]);
+            }
+        }
     }
 
     void Teleport(Transform target)
@@ -36,7 +37,7 @@ public class DevTeleport : MonoBehaviour
             Rigidbody rb = blobs[i].GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;   // düşüş hızını sıfırla
                 rb.position = pos;
             }
             blobs[i].transform.position = pos;

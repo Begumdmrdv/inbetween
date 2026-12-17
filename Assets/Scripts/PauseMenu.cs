@@ -79,7 +79,7 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(altPauseKey))
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(altPauseKey))
         {
             if (isPaused && settingsPanel != null && settingsPanel.activeSelf) CloseSettings();   // Ayarlardaysa önce geri dön
             else TogglePause();

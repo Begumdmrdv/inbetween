@@ -57,7 +57,7 @@ public class BlobController : MonoBehaviour
         if (Input.GetKey(forwardKey)) moveInputZ = 1f;
         if (Input.GetKey(backKey)) moveInputZ = -1f;
 
-        if (Input.GetKeyDown(jumpKey) && isGrounded)
+        if (Input.GetKeyDown(jumpKey) && isGrounded &&  CanJumpFromHere())
         {
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
         }
@@ -146,4 +146,25 @@ public class BlobController : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
+
+    bool CanJumpFromHere(){ //R3 için zıplama ayarı
+    Collider[] groundObjects = Physics.OverlapSphere(
+        groundCheck.position,
+        groundCheckRadius,
+        groundLayer
+    );
+
+    foreach (Collider ground in groundObjects)
+    {
+        FallingColumnR3 column =
+            ground.GetComponentInParent<FallingColumnR3>();
+
+        if (column != null && column.canFall)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
 }

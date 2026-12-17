@@ -18576,7 +18576,7 @@ MonoBehaviour:
   pointF6: {fileID: 0}
   pointF7: {fileID: 0}
   pointF8: {fileID: 0}
-  pointF12: {fileID: 0}
+  pointF12: {fileID: 684136589}
 --- !u!1 &685189374
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,6 +4,7 @@ public class finalDoorsButtonR3 : MonoBehaviour
 {
     [Header("Door Settings")]
     public GameObject gate;
+    public RoomDoor roomDoor;
 
     private bool doorsOpened = false;
 
@@ -19,6 +20,11 @@ public class finalDoorsButtonR3 : MonoBehaviour
             if (gate != null)
             {
                 gate.SetActive(false);
+            }
+
+            if (roomDoor != null)
+            {
+                roomDoor.OpenPermanently();
             }
         }
     }

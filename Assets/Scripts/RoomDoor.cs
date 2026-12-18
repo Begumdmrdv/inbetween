@@ -35,6 +35,8 @@ public class RoomDoor : MonoBehaviour
     private GameManager gm;
     private Material lightMat;
 
+    private bool permanentlyOpen = false; //for R3 pressure
+
     void Start()
     {
         gm = FindAnyObjectByType<GameManager>();
@@ -80,7 +82,7 @@ public class RoomDoor : MonoBehaviour
 
         // Kilitli değil + birleşik + yakında robot var => açıl.
         // Kapı zaten açıksa ve yakında hâlâ robot varsa kapanmaz (robotu sıkıştırmasın).
-        bool shouldOpen = blobNearby && ((!isLocked && !needsMerge) || panelIsOpen);
+        bool shouldOpen = permanentlyOpen || blobNearby && ((!isLocked && !needsMerge) || panelIsOpen);
 
         if (panel != null)
         {
@@ -125,7 +127,14 @@ public class RoomDoor : MonoBehaviour
         return false;
     }
 
+    public void OpenPermanently() //for R3 pressure button in the corridor
+    {
+        permanentlyOpen = true;
+        locked = false;
+    }
+
     // Bulmaca script'leri bunları çağırabilir
     public void Unlock() { locked = false; }
     public void Lock()   { locked = true; }
+    
 }

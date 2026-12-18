@@ -1082,7 +1082,7 @@ GameObject:
   - component: {fileID: 16107778}
   - component: {fileID: 16107777}
   m_Layer: 0
-  m_Name: GameObject (6)
+  m_Name: R3mainWall_enter2
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4050,7 +4050,7 @@ GameObject:
   - component: {fileID: 119058450}
   - component: {fileID: 119058449}
   m_Layer: 0
-  m_Name: lowerPathWall
+  m_Name: R3lowerPathwall
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7853,7 +7853,7 @@ GameObject:
   - component: {fileID: 244638286}
   - component: {fileID: 244638285}
   m_Layer: 0
-  m_Name: upperPathWall
+  m_Name: R3upperPathWall
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12884,6 +12884,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421156143}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &423214207
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5535093303562170625}
+    m_Modifications:
+    - target: {fileID: 1695641967966695763, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_Name
+      value: HELPBOX_only_when_presenting
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.513
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 69.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
 --- !u!1 &433896519
 GameObject:
   m_ObjectHideFlags: 0
@@ -12897,7 +12954,7 @@ GameObject:
   - component: {fileID: 433896521}
   - component: {fileID: 433896520}
   m_Layer: 0
-  m_Name: lowerPathWall (4)
+  m_Name: R3corridorWall
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14010,7 +14067,7 @@ GameObject:
   - component: {fileID: 485212845}
   - component: {fileID: 485212844}
   m_Layer: 0
-  m_Name: lowerPathWall (5)
+  m_Name: R3corridorWall2
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14875,7 +14932,7 @@ GameObject:
   - component: {fileID: 536052333}
   - component: {fileID: 536052332}
   m_Layer: 0
-  m_Name: GameObject (3)
+  m_Name: R3mainWall_enter
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15952,7 +16009,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 220346393601991073, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1414214062}
   m_SourcePrefab: {fileID: 100100000, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
 --- !u!4 &575695257 stripped
 Transform:
@@ -17135,7 +17195,7 @@ GameObject:
   - component: {fileID: 649543374}
   - component: {fileID: 649543373}
   m_Layer: 6
-  m_Name: GameObject
+  m_Name: R3floor_exit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17681,7 +17741,7 @@ GameObject:
   - component: {fileID: 661910016}
   - component: {fileID: 661910015}
   m_Layer: 0
-  m_Name: GameObject (4)
+  m_Name: R3mainWall_enter3
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20864,8 +20924,8 @@ GameObject:
   - component: {fileID: 774910353}
   - component: {fileID: 774910352}
   - component: {fileID: 774910351}
-  m_Layer: 0
-  m_Name: lowerPathWall (3)
+  m_Layer: 6
+  m_Name: R3corridorP2
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23225,7 +23285,7 @@ GameObject:
   - component: {fileID: 857714268}
   - component: {fileID: 857714267}
   m_Layer: 0
-  m_Name: GameObject (1)
+  m_Name: R3mainWall_exit2
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28250,7 +28310,7 @@ GameObject:
   - component: {fileID: 1065546346}
   - component: {fileID: 1065546345}
   m_Layer: 0
-  m_Name: GameObject (5)
+  m_Name: R3mainWall_exit4
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29645,7 +29705,7 @@ GameObject:
   - component: {fileID: 1122060474}
   - component: {fileID: 1122060473}
   m_Layer: 0
-  m_Name: GameObject (2)
+  m_Name: R3mainWall_exit
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30611,6 +30671,10 @@ PrefabInstance:
     - target: {fileID: 2057138243144617985, guid: abccfadcbccc9f64990981b4d15eeb68, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5507169519713183083, guid: abccfadcbccc9f64990981b4d15eeb68, type: 3}
+      propertyPath: locked
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7878619255781425667, guid: abccfadcbccc9f64990981b4d15eeb68, type: 3}
       propertyPath: m_Name
@@ -35913,6 +35977,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1277683306}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1277836707 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4055688529401936671, guid: d6a5aa1b446e9bb45a2a69ab074f1b40, type: 3}
+  m_PrefabInstance: {fileID: 423214207}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1278189733
 GameObject:
   m_ObjectHideFlags: 0
@@ -38330,7 +38399,7 @@ GameObject:
   - component: {fileID: 1350068937}
   - component: {fileID: 1350068936}
   m_Layer: 0
-  m_Name: lowerPathWall (1)
+  m_Name: R3corridorP1
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39150,6 +39219,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9774511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1414214057 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 220346393601991073, guid: f7b525ba04baae846a3048c6f71fb262, type: 3}
+  m_PrefabInstance: {fileID: 575695256}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1414214062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414214057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab054433d673e5e4db3fdbdf65c8e3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::finalDoorsButtonR3
+  gate: {fileID: 1197101401}
+  roomDoor: {fileID: 1419928215}
 --- !u!1 &1417355644
 GameObject:
   m_ObjectHideFlags: 0
@@ -39308,6 +39396,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7957263045666865799, guid: ade8bb21ce187e24480845656dcf3d2a, type: 3}
   m_PrefabInstance: {fileID: 1418235839}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1419928215 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5507169519713183083, guid: abccfadcbccc9f64990981b4d15eeb68, type: 3}
+  m_PrefabInstance: {fileID: 1140602113}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1cbb992500209b4183a0eb10ce1344a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDoor
 --- !u!1 &1423362162
 GameObject:
   m_ObjectHideFlags: 0
@@ -49888,7 +49987,7 @@ GameObject:
   - component: {fileID: 1793368668}
   - component: {fileID: 1793368667}
   m_Layer: 0
-  m_Name: GameObject (7)
+  m_Name: R3mainWall_exit3
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58473,6 +58572,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3577215951724262590, guid: 6ccaab3405313ca4996a6013cf93f06a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 649543376}
+    - targetCorrespondingSourceObject: {fileID: 3577215951724262590, guid: 6ccaab3405313ca4996a6013cf93f06a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1277836707}
     - targetCorrespondingSourceObject: {fileID: 8561842735169162170, guid: 6ccaab3405313ca4996a6013cf93f06a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 537427269}

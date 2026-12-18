@@ -27,11 +27,9 @@ public class randomizeButton_R3 : MonoBehaviour
         bool isBlob = other.GetComponentInParent<BlobController>() != null;
         bool isBox = other.CompareTag("Box");
 
-         Debug.Log("BUTTON ENTERED");
 
         if ((isBlob || isBox) && !isCoolingDown)
         {
-            Debug.Log("BUTTON ACTIVATED");
             StartCoroutine(ButtonRoutine());
         }
     }
